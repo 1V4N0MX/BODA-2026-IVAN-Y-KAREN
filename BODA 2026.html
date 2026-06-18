@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ivan & Karen — Nuestra Boda</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c8a96e;
+  --dark:rgba(15,10,5,.58);
+  --darker:rgba(8,5,2,.72);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;font-weight:300;color:#fff;background:#111;overflow-x:hidden}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:center;flex-wrap:wrap;gap:.2rem 1.6rem;
+  padding:.8rem 1rem;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(200,169,110,.18);
+}
+#nav a{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.72);text-decoration:none;transition:color .2s}
+#nav a:hover{color:var(--gold)}
+
+/* ── FULL-SCREEN ── */
+.fs{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.fs-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-attachment:fixed}
+.fs-ov{position:absolute;inset:0;background:var(--dark)}
+.fs-c{position:relative;z-index:2;padding:7rem 1.5rem 5rem;width:100%;max-width:860px}
+
+/* ── HERO ── */
+#hero .fs-bg{background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1800&q=80&fm=webp')}
+#hero .fs-ov{background:linear-gradient(to bottom,rgba(0,0,0,.2) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.78) 100%)}
+
+.save-tag{
+  font-size:.68rem;letter-spacing:.55em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:2.2rem;
+  border:1px solid rgba(200,169,110,.4);
+  display:inline-block;padding:.45rem 1.6rem;
+}
+.hero-names{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.8rem,11vw,8rem);
+  font-weight:400;line-height:.92;color:#fff;
+}
+.hero-amp{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.8rem,4.5vw,3.5rem);color:var(--gold);line-height:1.5}
+.hero-date-block{margin-top:2.2rem}
+.hero-date-line1{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;opacity:.65;margin-bottom:.35rem}
+.hero-date-line2{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.2rem,3vw,1.8rem);color:var(--gold)}
+.hero-date-line3{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;opacity:.55;margin-top:.3rem}
+.hero-announce{
+  margin-top:2.8rem;
+  border-top:1px solid rgba(200,169,110,.3);
+  border-bottom:1px solid rgba(200,169,110,.3);
+  padding:1.1rem 2rem;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:clamp(1rem,2.5vw,1.35rem);
+  color:rgba(255,255,255,.88);
+  letter-spacing:.04em;
+}
+.scroll-arrow{position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);font-size:1.4rem;opacity:.4;animation:bob 2s ease-in-out infinite;z-index:2}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ── SECTION TITLES ── */
+.s-tag{font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:.85rem}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:400;line-height:1.1}
+.s-title em{font-style:italic}
+.divider{width:50px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:1.4rem auto}
+
+/* ── HISTORIA ── */
+#historia .fs-bg{background-image:url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1600&q=80&fm=webp')}
+#historia .fs-ov{background:rgba(0,0,0,.65)}
+.tl{position:relative;text-align:left;max-width:520px;margin:2rem auto 0}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(200,169,110,.4)}
+.tl-item{padding:0 0 2.2rem 2.2rem;position:relative}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-5px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--gold);border:2px solid rgba(0,0,0,.5)}
+.tl-year{font-size:.6rem;letter-spacing:.25em;color:var(--gold);margin-bottom:.3rem}
+.tl-h{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:.3rem}
+.tl-p{font-size:.84rem;opacity:.72;line-height:1.75}
+
+/* ── CONFIRMACIÓN ── */
+#confirmacion .fs-bg{background-image:url('https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1600&q=80&fm=webp')}
+#confirmacion .fs-ov{background:rgba(0,0,0,.62)}
+.conf-intro{font-size:.9rem;opacity:.7;max-width:480px;margin:0 auto 2rem;line-height:1.85}
+.conf-box{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(200,169,110,.32);
+  backdrop-filter:blur(18px);
+  border-radius:2px;padding:2.5rem 2rem;
+  max-width:540px;margin:0 auto;text-align:left;
+}
+.fg{margin-bottom:1.1rem}
+.fg label{display:block;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.fg input,.fg select,.fg textarea{
+  width:100%;padding:.82rem 1rem;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.18);border-radius:1px;
+  color:#fff;font-family:'Lato',sans-serif;font-size:.9rem;outline:none;
+  transition:border-color .2s;
+}
+.fg input::placeholder{opacity:.4}
+.fg select option{color:#111}
+.fg input:focus,.fg select:focus{border-color:var(--gold)}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:500px){.fg2{grid-template-columns:1fr}}
+
+/* Asistencia buttons */
+.attend-label{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.attend-btns{display:flex;gap:.8rem}
+.att-btn{
+  flex:1;padding:.8rem;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);
+  font-family:'Lato',sans-serif;font-size:.72rem;letter-spacing:.18em;
+  text-transform:uppercase;cursor:pointer;border-radius:1px;
+  transition:all .2s;
+}
+.att-btn:hover{border-color:var(--gold);color:var(--gold)}
+.att-btn.selected-yes{background:rgba(200,169,110,.2);border-color:var(--gold);color:var(--gold)}
+.att-btn.selected-no{background:rgba(180,80,70,.2);border-color:#e07060;color:#e07060}
+
+.btn-confirm{
+  width:100%;margin-top:1.2rem;padding:.9rem;
+  background:transparent;border:1px solid var(--gold);
+  color:var(--gold);font-family:'Lato',sans-serif;
+  font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;
+  cursor:pointer;transition:background .25s,color .25s;
+}
+.btn-confirm:hover{background:var(--gold);color:#111}
+.success-box{
+  display:none;padding:1rem;border:1px solid var(--gold);
+  color:var(--gold);text-align:center;font-size:.85rem;
+  margin-top:1rem;border-radius:1px;background:rgba(200,169,110,.1);
+}
+.err-msg{color:#e08070;font-size:.78rem;margin-top:.5rem;min-height:1em}
+
+/* ── UBICACIÓN ── */
+#ubicacion .fs-bg{background-image:url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1600&q=80&fm=webp')}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:700px;margin:2.5rem auto 0;text-align:left}
+@media(max-width:580px){.loc-grid{grid-template-columns:1fr}}
+.loc-card{
+  background:rgba(0,0,0,.5);border:1px solid rgba(200,169,110,.28);
+  backdrop-filter:blur(14px);padding:2rem 1.75rem;border-radius:1px;
+}
+.loc-icon{font-size:1.8rem;margin-bottom:.8rem}
+.loc-h{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:.6rem}
+.loc-row{font-size:.8rem;line-height:1.7;opacity:.68;margin-bottom:.5rem}
+.loc-row strong{opacity:1;color:var(--gold);font-weight:400;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:.15rem}
+.loc-link{
+  display:inline-block;margin-top:1.1rem;padding:.45rem 1.2rem;
+  border:1px solid rgba(200,169,110,.55);color:var(--gold);
+  font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;
+  text-decoration:none;transition:background .2s,color .2s;
+}
+.loc-link:hover{background:var(--gold);color:#111}
+
+/* ── MENÚ ── */
+#menu .fs-bg{background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80&fm=webp')}
+#menu .fs-ov{background:rgba(0,0,0,.7)}
+.menu-wrap{max-width:580px;margin:2rem auto 0;text-align:left}
+.course-block{margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.course-block:last-child{border:none;margin-bottom:0;padding-bottom:0}
+.c-label{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+.dish{padding:.3rem 0;font-size:.95rem;font-family:'Playfair Display',serif;font-weight:400}
+.dish-desc{font-size:.78rem;opacity:.52;margin-top:.15rem;font-family:'Lato',sans-serif;line-height:1.6}
+
+/* ── REGALOS ── */
+#regalos .fs-bg{background-image:url('https://images.unsplash.com/photo-1513201099705-a9746072228c?w=1600&q=80&fm=webp')}
+.gift-intro{font-size:.88rem;opacity:.7;max-width:480px;margin:0 auto 2.5rem;line-height:1.85}
+.gift-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem;max-width:680px;margin:0 auto;text-align:left}
+.gift-card{
+  background:rgba(0,0,0,.5);border:1px solid rgba(200,169,110,.28);
+  backdrop-filter:blur(14px);padding:2rem 1.5rem;
+}
+.gift-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.5rem}
+.gift-card p{font-size:.8rem;opacity:.6;line-height:1.65;margin-bottom:1.2rem}
+.gift-link{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(200,169,110,.4);padding-bottom:.15rem}
+
+/* ── RECUERDOS ── */
+#recuerdos .fs-bg{background-image:url('https://images.unsplash.com/photo-1550005809-91ad75fb315f?w=1600&q=80&fm=webp')}
+#recuerdos .fs-ov{background:rgba(0,0,0,.68)}
+.upload-area{
+  border:2px dashed rgba(200,169,110,.45);padding:2.8rem 2rem;
+  cursor:pointer;max-width:560px;margin:2rem auto 0;
+  transition:border-color .2s,background .2s;border-radius:2px;
+}
+.upload-area:hover,.upload-area.over{border-color:var(--gold);background:rgba(200,169,110,.06)}
+.up-icon{font-size:2.5rem;opacity:.4;margin-bottom:.8rem}
+.up-title{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.4rem}
+.up-sub{font-size:.75rem;opacity:.42;line-height:1.65}
+#fileIn{display:none}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.7rem;max-width:700px;margin:1.8rem auto 0}
+.photo-item{position:relative;aspect-ratio:1;overflow:hidden;border-radius:2px;animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.photo-item img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-rm{
+  position:absolute;top:.35rem;right:.35rem;width:22px;height:22px;border-radius:50%;
+  background:rgba(0,0,0,.65);color:#fff;border:none;cursor:pointer;
+  font-size:.7rem;display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .18s;
+}
+.photo-item:hover .photo-rm{opacity:1}
+.ph-count{font-size:.7rem;opacity:.4;margin-top:.8rem;letter-spacing:.1em}
+.up-err{color:#e08070;font-size:.78rem;margin-top:.6rem;min-height:1.1em}
+
+/* ── ADMIN ── */
+#adminToggle{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:300;
+  background:rgba(0,0,0,.75);border:1px solid var(--gold);
+  color:var(--gold);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:.5rem 1rem;cursor:pointer;backdrop-filter:blur(10px);
+  border-radius:2px;transition:background .2s;
+}
+#adminToggle:hover{background:rgba(200,169,110,.15)}
+#adminPanel{
+  display:none;position:fixed;inset:0;z-index:400;
+  background:rgba(0,0,0,.92);backdrop-filter:blur(16px);
+  overflow-y:auto;padding:2rem 1.5rem;
+}
+#adminPanel.open{display:block}
+.adm-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;max-width:900px;margin-left:auto;margin-right:auto}
+.adm-title{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold)}
+.adm-close{background:none;border:1px solid rgba(255,255,255,.2);color:#fff;padding:.4rem 1rem;cursor:pointer;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase}
+.adm-stats{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:2rem;max-width:900px;margin-left:auto;margin-right:auto}
+.stat-box{background:rgba(255,255,255,.05);border:1px solid rgba(200,169,110,.22);padding:1.2rem 1.6rem;border-radius:2px;flex:1;min-width:130px}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--gold)}
+.stat-lbl{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;opacity:.45;margin-top:.2rem}
+.rsvp-tbl{width:100%;border-collapse:collapse;max-width:900px;margin:0 auto;font-size:.82rem}
+.rsvp-tbl th,.rsvp-tbl td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid rgba(255,255,255,.06)}
+.rsvp-tbl th{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border-bottom-color:rgba(200,169,110,.22)}
+.rsvp-tbl tr:hover td{background:rgba(255,255,255,.03)}
+.badge-yes{background:rgba(138,180,140,.2);color:#8eb490;padding:.2rem .65rem;border-radius:20px;font-size:.65rem}
+.badge-no{background:rgba(200,80,70,.15);color:#e07060;padding:.2rem .65rem;border-radius:20px;font-size:.65rem}
+.adm-pw{max-width:340px;margin:4rem auto;text-align:center}
+.adm-pw h2{font-family:'Playfair Display',serif;margin-bottom:1.5rem;color:var(--gold);font-size:1.8rem}
+.adm-pw input{
+  width:100%;padding:.85rem 1rem;background:rgba(255,255,255,.08);
+  border:1px solid rgba(200,169,110,.35);color:#fff;
+  font-family:'Lato',sans-serif;font-size:1rem;outline:none;
+  margin-bottom:1rem;border-radius:1px;letter-spacing:.2em;text-align:center;
+}
+.adm-err{color:#e08070;font-size:.8rem;margin-top:.5rem}
+.btn-danger{background:rgba(180,60,50,.18);border:1px solid rgba(180,60,50,.45);color:#e07060;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;padding:.5rem 1.2rem;cursor:pointer;margin-top:1.5rem}
+.btn-danger:hover{background:rgba(180,60,50,.35)}
+.empty-state{text-align:center;opacity:.4;padding:3rem;font-style:italic}
+
+/* ── FOOTER ── */
+#footer{background:#080604;padding:4rem 2rem;text-align:center;border-top:1px solid rgba(200,169,110,.12)}
+.footer-names{font-family:'Playfair Display',serif;font-size:2.2rem;font-style:italic;color:var(--gold);margin-bottom:.5rem}
+.footer-sub{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;opacity:.3}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.vis{opacity:1;transform:none}
+.rv.d1{transition-delay:.15s}.rv.d2{transition-delay:.3s}.rv.d3{transition-delay:.45s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero">Inicio</a>
+  <a href="#historia">Historia</a>
+  <a href="#confirmacion">Confirmar</a>
+  <a href="#ubicacion">Lugar</a>
+  <a href="#menu">Menú</a>
+  <a href="#regalos">Regalos</a>
+  <a href="#recuerdos">Recuerdos</a>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="fs" id="hero">
+  <div class="fs-bg"></div>
+  <div class="fs-ov"></div>
+  <div class="fs-c">
+    <div class="save-tag rv">✦ Reservad la fecha ✦</div>
+
+    <div class="hero-names rv d1">
+      <span>Ivan</span>
+      <div class="hero-amp">&amp;</div>
+      <span>Karen</span>
+    </div>
+
+    <div class="hero-date-block rv d2">
+      <p class="hero-date-line1">Os invitamos a celebrar con nosotros</p>
+      <p class="hero-date-line2">Sábado, 24 de Octubre de 2026</p>
+      <p class="hero-date-line3">12:00 del mediodía</p>
+    </div>
+
+    <div class="hero-announce rv d3">
+      🥂 ¡El gran día ha llegado — ya somos marido y mujer!
+    </div>
+  </div>
+  <div class="scroll-arrow">↓</div>
+</section>
+
+<!-- ══════════════ HISTORIA ══════════════ -->
+<section class="fs" id="historia">
+  <div class="fs-bg"></div>
+  <div class="fs-ov"></div>
+  <div class="fs-c">
+    <p class="s-tag rv">Historia de amor</p>
+    <h2 class="s-title rv d1">Nuestra <em>historia</em></h2>
+    <div class="divider"></div>
+    <div class="tl rv d2">
+      <div class="tl-item">
+        <p class="tl-year">El comienzo</p>
+        <h3 class="tl-h">El primer encuentro</h3>
+        <p class="tl-p">Un día cualquiera que se convirtió en el más especial. Una mirada, una sonrisa y algo que ninguno de los dos supo explicar.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">Creciendo juntos</p>
+        <h3 class="tl-h">Las primeras aventuras</h3>
+        <p class="tl-p">Descubrimos que somos el mejor equipo. Nos perdimos en caminos desconocidos y encontramos que lo único que importaba era estar juntos.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">Un hogar</p>
+        <h3 class="tl-h">Construyendo nuestro mundo</h3>
+        <p class="tl-p">Aprendimos a sumar nuestras diferencias, a celebrar los pequeños momentos y a convertir cada día en algo especial.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">La propuesta</p>
+        <h3 class="tl-h">«¿Te casas conmigo?»</h3>
+        <p class="tl-p">Con el corazón en la mano y los ojos llenos de amor, llegó la pregunta más importante. La respuesta siempre fue sí.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-year">24 · Oct · 2026</p>
+        <h3 class="tl-h">El gran día ✨</h3>
+        <p class="tl-p">Y hoy queremos que tú, que has sido parte de este camino, celebres con nosotros el inicio de nuestro siguiente capítulo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONFIRMACIÓN ══════════════ -->
+<section class="fs" id="confirmacion">
+  <div class="fs-bg"></div>
+  <div class="fs-ov"></div>
+  <div class="fs-c">
+    <p class="s-tag rv">CONFIRMACIÓN</p>
+    <h2 class="s-title rv d1">¿Nos <em>acompañas?</em></h2>
+    <div class="divider"></div>
+    <p class="conf-intro rv d2">Sería un honor contar con tu presencia en este momento tan especial.<br>Confirma tu asistencia completando los siguientes datos.</p>
+
+    <div class="conf-box rv d3">
+      <div class="fg2">
+        <div class="fg">
+          <label>Nombre</label>
+          <input type="text" id="r-name" placeholder="Tu nombre">
+        </div>
+        <div class="fg">
+          <label>Apellidos</label>
+          <input type="text" id="r-last" placeholder="Tus apellidos">
+        </div>
+      </div>
+      <div class="fg">
+        <label>Email</label>
+        <input type="email" id="r-email" placeholder="tu@email.com">
+      </div>
+      <div class="fg">
+        <label>Teléfono</label>
+        <input type="tel" id="r-phone" placeholder="+52 33 0000 0000">
+      </div>
+
+      <!-- Botones Sí / No -->
+      <div class="fg" style="margin-bottom:1.3rem">
+        <p class="attend-label">¿Asistirás?</p>
+        <div class="attend-btns">
+          <button class="att-btn" id="btn-yes" onclick="selectAttend('yes')">✓ &nbsp;Sí, asistiré</button>
+          <button class="att-btn" id="btn-no"  onclick="selectAttend('no')">✕ &nbsp;No podré asistir</button>
+        </div>
+      </div>
+
+      <button class="btn-confirm" onclick="submitRSVP()">Seleccionar una opción y enviar →</button>
+      <div class="success-box" id="rsvp-ok"></div>
+      <div class="err-msg" id="rsvp-err"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ UBICACIÓN ══════════════ -->
+<section class="fs" id="ubicacion">
+  <div class="fs-bg" style="background-image:url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1600&q=80&fm=webp')"></div>
+  <div class="fs-ov"></div>
+  <div class="fs-c">
+    <p class="s-tag rv">Dónde estaremos</p>
+    <h2 class="s-title rv d1">El <em>lugar</em></h2>
+    <div class="divider"></div>
+    <div class="loc-grid rv d2">
+
+      <!-- Ceremonia -->
+      <div class="loc-card">
+        <div class="loc-icon">⛪</div>
+        <h3 class="loc-h">Ceremonia</h3>
+        <div class="loc-row">
+          <strong>Lugar</strong>
+          Catedral de Guadalajara
+        </div>
+        <div class="loc-row">
+          <strong>Dirección</strong>
+          Av. Alcalde 10, Zona Centro,<br>44100 Guadalajara, Jal.
+        </div>
+        <div class="loc-row">
+          <strong>Fecha y hora</strong>
+          Sábado 24 de octubre de 2026 · 12:00 h
+        </div>
+        <a href="https://maps.google.com/?q=Av.+Alcalde+10,+Zona+Centro,+44100+Guadalajara,+Jal." target="_blank" class="loc-link">
+          📍 Abrir en Google Maps →
+        </a>
+      </div>
+
+      <!-- Banquete -->
+      <div class="loc-card">
+        <div class="loc-icon">🥂</div>
+        <h3 class="loc-h">Banquete & Fiesta</h3>
+        <div class="loc-row">
+          <strong>Lugar</strong>
+          Salón Almati
+        </div>
+        <div class="loc-row">
+          <strong>Dirección</strong>
+          C. Alameda 371, Alcalde Barranquitas,<br>44280 Guadalajara, Jal.
+        </div>
+        <div class="loc-row">
+          <strong>Hora</strong>
+          A continuación de la ceremonia · ~14:30 h
+        </div>
+        <a href="https://maps.google.com/?q=C.+Alameda+371,+Alcalde+Barranquitas,+44280+Guadalajara,+Jal." target="_blank" class="loc-link">
+          📍 Abrir en Google Maps →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ MENÚ ══════════════ -->
+<section class="fs" id="menu">
+  <div class="fs-bg"></div>
+  <div class="fs-ov"></div>
+  <div class="fs-c">
+    <p class="s-tag rv">Lo que degustaremos</p>
+    <h2 class="s-title rv d1">Banquete <em>menú</em></h2>
+    <div class="divider"></div>
+    <div class="menu-wrap rv d2">
+
+      <div class="course-block">
+        <p class="c-label">Aperitivo</p>
+        <div class="dish">Tabla de quesos y charcutería</div>
+        <p class="dish-desc">Selección de quesos artesanales, jamón serrano, aceitunas marinadas y pan tostado</p>
+        <div class="dish" style="margin-top:.7rem">Croquetas y bocaditos de bienvenida</div>
+        <p class="dish-desc">Croquetas caseras de pollo, bruschetas de tomate y tapenade</p>
+      </div>
+
+      <div class="course-block">
+        <p class="c-label">Primer plato</p>
+        <div class="dish">Crema de calabaza con aceite de trufa</div>
+        <p class="dish-desc">Suave crema de calabaza asada con toque de jengibre, aceite de trufa negra y semillas de calabaza tostadas</p>
+        <div class="dish" style="margin-top:.7rem">Ensalada de rúcula, pera y nueces</div>
+        <p class="dish-desc">Rúcula fresca, pera caramelizada, nueces tostadas y vinagreta de miel mostaza</p>
+      </div>
+
+      <div class="course-block">
+        <p class="c-label">Postre</p>
+        <div class="dish">Tarta nupcial de vainilla y frutos rojos</div>
+        <p class="dish-desc">Pastel de novia de tres pisos con crema de vainilla, mermelada de frambuesa y decoración floral</p>
+        <div class="dish" style="margin-top:.7rem">Dulces y petit fours</div>
+        <p class="dish-desc">Surtido de chocolates artesanales, macarons y trufas de temporada</p>
+      </div>
+
+      <div class="course-block">
+        <p class="c-label">Bebidas</p>
+        <div class="dish">Vinos, cava y cócteles</div>
+        <p class="dish-desc">Vino blanco y tinto de la casa, cava para el brindis, aguas, refrescos y barra libre durante la recepción</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ REGALOS ══════════════ -->
+<section class="fs" id="regalos">
+  <div class="fs-bg"></div>
+  <div class="fs-ov"></div>
+  <div class="fs-c">
+    <p class="s-tag rv">Con todo nuestro amor</p>
+    <h2 class="s-title rv d1">Lista de <em>boda</em></h2>
+    <div class="divider"></div>
+    <p class="gift-intro rv d2">Tu presencia es el regalo más grande que podemos recibir. Pero si deseas hacernos un obsequio, aquí tienes algunas ideas con las que puedes contribuir a nuestros sueños.</p>
+    <div class="gift-grid rv d3">
+      <div class="gift-card">
+        <h3>🏠 Nuestro hogar</h3>
+        <p>Ayúdanos a equipar y decorar ese espacio que estamos construyendo juntos con amor.</p>
+        <a href="#" class="gift-link">Ver lista de artículos →</a>
+      </div>
+      <div class="gift-card">
+        <h3>✈️ Luna de miel</h3>
+        <p>Contribuye a hacer realidad nuestro viaje soñado. Cada aportación suma un recuerdo inolvidable.</p>
+        <a href="#" class="gift-link">Consultar datos bancarios →</a>
+      </div>
+      <div class="gift-card">
+        <h3>🎁 Sorpréndenos</h3>
+        <p>Si tienes algo especial en mente, amaremos lo que venga de tu corazón. No hay regalo pequeño.</p>
+        <a href="mailto:ivan.karen.boda@gmail.com" class="gift-link">Escribirnos →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ RECUERDOS ══════════════ -->
+<section class="fs" id="recuerdos">
+  <div class="fs-bg"></div>
+  <div class="fs-ov"></div>
+  <div class="fs-c">
+    <p class="s-tag rv">Comparte tus momentos</p>
+    <h2 class="s-title rv d1">Álbum de <em>recuerdos</em></h2>
+    <div class="divider"></div>
+    <p class="rv d2" style="font-size:.86rem;opacity:.6;max-width:440px;margin:0 auto;line-height:1.85">
+      Sube tus fotos favoritas con nosotros y juntos formaremos el álbum de este día tan especial.<br>
+      <span style="opacity:.55;font-size:.78rem">Máx. 10 fotos · 20 MB por imagen</span>
+    </p>
+    <div class="upload-area rv d3" id="uploadBox"
+      onclick="document.getElementById('fileIn').click()"
+      ondrop="dropF(event)"
+      ondragover="event.preventDefault();this.classList.add('over')"
+      ondragleave="this.classList.remove('over')">
+      <div class="up-icon">📷</div>
+      <p class="up-title">Arrastra tus fotos aquí</p>
+      <p class="up-sub">o haz clic para seleccionar desde tu dispositivo<br>JPG, PNG, WEBP · máx. 20 MB c/u · máx. 10 fotos</p>
+    </div>
+    <input type="file" id="fileIn" accept="image/*" multiple onchange="addFiles(this.files)">
+    <div class="up-err" id="upErr"></div>
+    <div class="ph-count" id="phCount"></div>
+    <div class="photo-grid" id="phGrid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <p class="footer-names">Ivan &amp; Karen</p>
+  <p class="footer-sub">24 · Octubre · 2026 · Guadalajara, Jalisco · ♡</p>
+</footer>
+
+<!-- ADMIN BUTTON -->
+<button id="adminToggle" onclick="openAdmin()">⚙ Admin</button>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+  <div id="adm-pw" class="adm-pw">
+    <h2>Panel de novios</h2>
+    <p style="font-size:.82rem;opacity:.5;margin-bottom:1.5rem">Introduce la contraseña para ver las confirmaciones</p>
+    <input type="password" id="adm-pw-in" placeholder="••••••" onkeydown="if(event.key==='Enter')checkPW()">
+    <button style="width:100%;padding:.85rem;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Lato',sans-serif;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer" onclick="checkPW()">Entrar</button>
+    <div class="adm-err" id="adm-err"></div>
+    <br><br>
+    <button onclick="closeAdmin()" style="background:none;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.35);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;padding:.4rem 1rem;cursor:pointer">Cancelar</button>
+  </div>
+
+  <div id="adm-dash" style="display:none;max-width:940px;margin:0 auto;padding-top:1rem">
+    <div class="adm-hdr">
+      <h2 class="adm-title">Confirmaciones 🥂</h2>
+      <button class="adm-close" onclick="closeAdmin()">✕ Cerrar</button>
+    </div>
+    <div class="adm-stats" id="adm-stats"></div>
+    <table class="rsvp-tbl" id="adm-tbl">
+      <thead><tr>
+        <th>Nombre</th><th>Email</th><th>Teléfono</th><th>Asistencia</th><th>Registrado</th>
+      </tr></thead>
+      <tbody id="adm-body"></tbody>
+    </table>
+    <div class="empty-state" id="adm-empty" style="display:none">Aún no hay confirmaciones registradas.</div>
+    <div style="text-align:right;margin-top:1.5rem">
+      <button class="btn-danger" onclick="clearAll()">🗑 Borrar todos los datos</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════
+// STORAGE
+// ═══════════════════════════
+const STORE_KEY = 'ik-rsvps-2026';
+const ADMIN_PASS = 'ivanykaren2026';
+
+async function loadRSVPs(){
+  try{ const r=await window.storage.get(STORE_KEY,false); return r?JSON.parse(r.value):[]; }
+  catch{ return []; }
+}
+async function pushRSVP(entry){
+  const list=await loadRSVPs(); list.push(entry);
+  try{ await window.storage.set(STORE_KEY,JSON.stringify(list),false); return true; }
+  catch{ return false; }
+}
+async function clearRSVPs(){
+  try{ await window.storage.delete(STORE_KEY,false); }catch{}
+}
+
+// ═══════════════════════════
+// COUNTDOWN
+// ═══════════════════════════
+const wDate=new Date('2026-10-24T12:00:00');
+// (no countdown section in this version — date is shown in hero)
+
+// ═══════════════════════════
+// REVEAL
+// ═══════════════════════════
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+document.querySelectorAll('#hero .rv').forEach((el,i)=>{
+  setTimeout(()=>el.classList.add('vis'),300+i*200);
+});
+
+// ═══════════════════════════
+// ATTENDANCE SELECT
+// ═══════════════════════════
+let attendance = null;
+function selectAttend(val){
+  attendance = val;
+  document.getElementById('btn-yes').className='att-btn'+(val==='yes'?' selected-yes':'');
+  document.getElementById('btn-no').className='att-btn'+(val==='no'?' selected-no':'');
+  document.getElementById('rsvp-err').textContent='';
+  const confirmBtn=document.querySelector('.btn-confirm');
+  confirmBtn.textContent = val==='yes'
+    ? 'Confirmar asistencia →'
+    : 'Enviar respuesta →';
+}
+
+// ═══════════════════════════
+// RSVP SUBMIT
+// ═══════════════════════════
+async function submitRSVP(){
+  const name  =document.getElementById('r-name').value.trim();
+  const last  =document.getElementById('r-last').value.trim();
+  const email =document.getElementById('r-email').value.trim();
+  const phone =document.getElementById('r-phone').value.trim();
+  const err   =document.getElementById('rsvp-err');
+  const ok    =document.getElementById('rsvp-ok');
+  const btn   =document.querySelector('.btn-confirm');
+  err.textContent='';
+
+  if(!name||!last){ err.textContent='Por favor ingresa tu nombre y apellidos.'; return; }
+  if(!attendance){ err.textContent='Por favor selecciona si asistirás o no.'; return; }
+
+  btn.textContent='Enviando…'; btn.disabled=true;
+
+  const entry={
+    id:Date.now(),
+    name:name+' '+last,
+    email:email||'—',
+    phone:phone||'—',
+    attend:attendance,
+    date:new Date().toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})
+  };
+
+  const saved=await pushRSVP(entry);
+  if(saved){
+    ok.style.display='block';
+    ok.textContent= attendance==='yes'
+      ? '🥂 ¡Gracias! Tu asistencia ha sido confirmada. ¡Te esperamos con mucha alegría!'
+      : '💌 Gracias por avisarnos. ¡Te llevaremos en el corazón ese día!';
+    btn.style.display='none';
+    ['r-name','r-last','r-email','r-phone'].forEach(id=>document.getElementById(id).value='');
+    attendance=null;
+    document.getElementById('btn-yes').className='att-btn';
+    document.getElementById('btn-no').className='att-btn';
+  } else {
+    err.textContent='Hubo un error al guardar. Por favor intenta de nuevo.';
+    btn.textContent='Confirmar asistencia →'; btn.disabled=false;
+  }
+}
+
+// ═══════════════════════════
+// PHOTOS
+// ═══════════════════════════
+let photos=[];
+const MAX_PH=10, MAX_MB=20;
+
+function dropF(e){e.preventDefault();document.getElementById('uploadBox').classList.remove('over');addFiles(e.dataTransfer.files);}
+
+function addFiles(files){
+  const errEl=document.getElementById('upErr'); errEl.textContent='';
+  Array.from(files).forEach(f=>{
+    if(photos.length>=MAX_PH){errEl.textContent=`Máximo ${MAX_PH} fotos.`;return;}
+    if(!f.type.startsWith('image/')){errEl.textContent='Solo se aceptan imágenes.';return;}
+    if(f.size>MAX_MB*1024*1024){errEl.textContent=`"${f.name}" supera ${MAX_MB} MB.`;return;}
+    const id=Date.now()+Math.random();
+    const r=new FileReader();
+    r.onload=ev=>{photos.push({id,src:ev.target.result});renderPh();};
+    r.readAsDataURL(f);
+  });
+  document.getElementById('fileIn').value='';
+}
+
+function removePh(id){photos=photos.filter(p=>p.id!==id);renderPh();}
+
+function renderPh(){
+  document.getElementById('phGrid').innerHTML=photos.map(p=>`
+    <div class="photo-item">
+      <img src="${p.src}" alt="">
+      <button class="photo-rm" onclick="removePh(${p.id})">✕</button>
+    </div>`).join('');
+  document.getElementById('phCount').textContent=photos.length>0?`${photos.length} / ${MAX_PH} fotos cargadas`:'';
+}
+
+// ═══════════════════════════
+// ADMIN
+// ═══════════════════════════
+let unlocked=false;
+
+function openAdmin(){
+  document.getElementById('adminPanel').classList.add('open');
+  if(!unlocked){
+    document.getElementById('adm-pw').style.display='block';
+    document.getElementById('adm-dash').style.display='none';
+    setTimeout(()=>document.getElementById('adm-pw-in').focus(),100);
+  } else { loadDash(); }
+}
+
+function closeAdmin(){
+  document.getElementById('adminPanel').classList.remove('open');
+}
+
+function checkPW(){
+  const pw=document.getElementById('adm-pw-in').value;
+  if(pw===ADMIN_PASS){
+    unlocked=true;
+    document.getElementById('adm-pw').style.display='none';
+    document.getElementById('adm-dash').style.display='block';
+    loadDash();
+  } else {
+    document.getElementById('adm-err').textContent='Contraseña incorrecta.';
+    document.getElementById('adm-pw-in').value='';
+  }
+}
+
+async function loadDash(){
+  const list=await loadRSVPs();
+  const yes=list.filter(r=>r.attend==='yes').length;
+  const no=list.filter(r=>r.attend==='no').length;
+
+  document.getElementById('adm-stats').innerHTML=`
+    <div class="stat-box"><div class="stat-num">${list.length}</div><div class="stat-lbl">Total respuestas</div></div>
+    <div class="stat-box"><div class="stat-num">${yes}</div><div class="stat-lbl">Confirman asistencia</div></div>
+    <div class="stat-box"><div class="stat-num">${no}</div><div class="stat-lbl">No podrán asistir</div></div>
+  `;
+
+  const tbody=document.getElementById('adm-body');
+  const empty=document.getElementById('adm-empty');
+
+  if(list.length===0){
+    tbody.innerHTML=''; empty.style.display='block';
+  } else {
+    empty.style.display='none';
+    tbody.innerHTML=list.slice().reverse().map(r=>`
+      <tr>
+        <td>${r.name}</td>
+        <td>${r.email}</td>
+        <td>${r.phone}</td>
+        <td><span class="${r.attend==='yes'?'badge-yes':'badge-no'}">${r.attend==='yes'?'✓ Asistirá':'✕ No asistirá'}</span></td>
+        <td style="opacity:.45;font-size:.75rem">${r.date}</td>
+      </tr>`).join('');
+  }
+}
+
+async function clearAll(){
+  if(!confirm('¿Borrar TODOS los registros? Esta acción no se puede deshacer.')) return;
+  await clearRSVPs(); loadDash();
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAdmin();});
+</script>
+</body>
+</html>
